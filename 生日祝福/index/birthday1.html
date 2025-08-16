@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            cursor: none;
+            /* 隐藏默认鼠标指针 */
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+
+        .cake {
+            position: fixed;
+            pointer-events: none;
+            /* 防止元素阻挡鼠标事件 */
+            font-size: 20px;
+            transform: translate(-50%, -50%);
+            /* 中心点对齐 */
+            transition: all 0.3s ease-out;
+            /* 平滑移动效果 */
+        }
+
+        body {
+            user-select: none;
+            /* 兼容Chrome、Safari、Opera */
+            -webkit-user-select: none;
+            /* 兼容Firefox */
+            -moz-user-select: none;
+            /* 兼容IE/Edge */
+            -ms-user-select: none;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #FFB3BA 0%, #89CFF0 50%, #98DDCA 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            font-family: 'Comic Sans MS', cursive;
+            transform-origin: center;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideIn 1s forwards 0.5s;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #FF6B6B;
+            margin-bottom: 30px;
+            text-align: center;
+            transform: rotate(-2deg);
+            text-shadow: 2px 2px 0px rgba(255, 107, 107, 0.2);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #FFC3A0;
+            border-radius: 35px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #FF6B6B;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #FF6B6B, #FF8E8E);
+            border: none;
+            border-radius: 35px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        button:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .error {
+            color: #FF6B6B;
+            text-align: center;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* 特效样式 */
+        .heart-particle {
+            position: absolute;
+            color: #FF3366;
+            font-size: 32px;
+            animation: heartFloat 2s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-400px) translateX(calc(-50% + 200px)) scale(2);
+            }
+        }
+
+        .ripple-effect {
+            position: absolute;
+            border: 2px solid rgba(255, 107, 107, 0.6);
+            border-radius: 50%;
+            animation: ripple 1.2s ease-out forwards;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(15);
+                opacity: 0;
+            }
+        }
+
+        .firework-particle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: fireworkExplode 1.5s ease-out forwards;
+        }
+
+        @keyframes fireworkExplode {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)));
+                opacity: 0;
+            }
+        }
+
+        .emoji-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 36px;
+            animation: emojiFloat 1.5s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes emojiFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-600px) rotate(720deg) scale(3);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-25px);
+            }
+
+            75% {
+                transform: translateX(25px);
+            }
+        }
+
+        @keyframes backgroundZoom {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.5);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-box">
+        <h1>🎂 Happy Birthday! 🎉</h1>
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="password" id="password" placeholder="✨ 请输入魔法密码 ✨" required>
+            </div>
+            <button type="submit">🎁 开启惊喜 🎁</button>
+        </form>
+        <div class="error" id="errorMsg">🔐 密码错误哦，再想想吧～</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cakeCount = 12; // 拖尾蛋糕数量
+            const cakes = [];
+            let mouseX = 0;
+            let mouseY = 0;
+            let history = Array(cakeCount).fill({ x: 0, y: 0 });
+
+            // 创建蛋糕元素
+            for (let i = 0; i < cakeCount; i++) {
+                const cake = document.createElement('div');
+                cake.className = 'cake';
+                cake.textContent = '🎂';
+                document.body.appendChild(cake);
+                cakes.push(cake);
+            }
+
+            // 鼠标移动监听
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                history.unshift({ x: mouseX, y: mouseY });
+                history = history.slice(0, cakeCount);
+            });
+
+            // 动画循环
+            function animate() {
+                cakes.forEach((cake, index) => {
+                    const pos = history[Math.min(index, history.length - 1)];
+                    if (pos) {
+                        // 动态样式
+                        const scale = 1 - (index * 0.03);
+                        const opacity = 1 - (index / cakeCount);
+                        const rotate = index * 2;
+
+                        cake.style.left = pos.x + 'px';
+                        cake.style.top = pos.y + 'px';
+                        cake.style.transform = `translate(-50%, -50%) scale(${scale}) rotate(${rotate}deg)`;
+                        cake.style.opacity = opacity;
+                        cake.style.filter = `hue-rotate(${index * 10}deg)`; // 颜色变化
+                    }
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        });
+        class BirthdayEffectSystem {
+            constructor() {
+                this.particleCount = 0;
+            }
+
+            createInputEffect(x, y) {
+                const emojis = ['🎈', '🎁', '🎉', '✨', '💫', '🎇'];
+                for (let i = 0; i < 8; i++) {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'emoji-particle';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = x + (Math.random() - 0.5) * 150 + 'px';
+                    emoji.style.top = y + (Math.random() - 0.5) * 80 + 'px';
+                    emoji.style.fontSize = (36 + Math.random() * 24) + 'px';
+                    document.body.appendChild(emoji);
+                    setTimeout(() => emoji.remove(), 1500);
+                }
+            }
+
+            createFirework(x, y) {
+                const colors = ['#FF6B6B', '#FFD700', '#89CFF0', '#98DDCA'];
+                for (let i = 0; i < 150; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'firework-particle';
+                    const angle = (Math.PI * 2 * i) / 150;
+                    particle.style.setProperty('--tx', `${Math.cos(angle) * 800}px`);
+                    particle.style.setProperty('--ty', `${Math.sin(angle) * 800}px`);
+                    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 1800);
+                }
+            }
+
+            createHearts(x, y) {
+                for (let i = 0; i < 40; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-particle';
+                    heart.textContent = Math.random() > 0.5 ? '💖' : '💗';
+                    heart.style.left = x + (Math.random() - 0.5) * 400 + 'px';
+                    heart.style.top = y + (Math.random() - 0.5) * 300 + 'px';
+                    heart.style.animationDelay = Math.random() * 0.5 + 's';
+                    heart.style.fontSize = (48 + Math.random() * 32) + 'px';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 2500);
+                }
+            }
+
+            createMainExplosion(x, y) {
+                const emojis = ['🎂', '🎁', '🎈', '🎉', '✨', '💖'];
+                for (let i = 0; i < 100; i++) {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'emoji-particle';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = x + (Math.random() - 0.5) * 600 + 'px';
+                    emoji.style.top = y + (Math.random() - 0.5) * 400 + 'px';
+                    emoji.style.fontSize = (64 + Math.random() * 48) + 'px';
+                    document.body.appendChild(emoji);
+                    setTimeout(() => emoji.remove(), 2500);
+                }
+            }
+
+            createRipple(x, y) {
+                const ripple = document.createElement('div');
+                ripple.className = 'ripple-effect';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                document.body.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 1200);
+            }
+        }
+
+        const effectSystem = new BirthdayEffectSystem();
+        const input = document.getElementById('password');
+
+        input.addEventListener('input', (e) => {
+            const rect = input.getBoundingClientRect();
+            effectSystem.createInputEffect(rect.left + rect.width / 2, rect.top);
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const password = input.value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (password === '0226') {
+                const rect = input.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                document.querySelector('.login-box').style.animation = 'slideIn 0.4s reverse forwards';
+                document.body.style.animation = 'backgroundZoom 2s forwards';
+
+                // 分阶段触发特效
+                effectSystem.createRipple(centerX, centerY);
+                setTimeout(() => effectSystem.createMainExplosion(centerX, centerY), 100);
+                setTimeout(() => effectSystem.createFirework(centerX, centerY), 200);
+                setTimeout(() => effectSystem.createHearts(centerX, centerY), 300);
+
+                // 跳转页面
+                setTimeout(() => window.location.href = 'birthday2.html', 3200);
+            } else {
+                input.style.animation = 'shake 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) both';
+                errorMsg.style.opacity = '1';
+                setTimeout(() => {
+                    input.style.animation = '';
+                    errorMsg.style.opacity = '0';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+
+</html>

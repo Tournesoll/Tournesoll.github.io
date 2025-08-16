@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            cursor: none;
+            /* 隐藏默认鼠标指针 */
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+
+        .cake {
+            position: fixed;
+            pointer-events: none;
+            /* 防止元素阻挡鼠标事件 */
+            font-size: 20px;
+            transform: translate(-50%, -50%);
+            /* 中心点对齐 */
+            transition: all 0.3s ease-out;
+            /* 平滑移动效果 */
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cakeCount = 12; // 拖尾蛋糕数量
+            const cakes = [];
+            let mouseX = 0;
+            let mouseY = 0;
+            let history = Array(cakeCount).fill({ x: 0, y: 0 });
+
+            // 创建蛋糕元素
+            for (let i = 0; i < cakeCount; i++) {
+                const cake = document.createElement('div');
+                cake.className = 'cake';
+                cake.textContent = '🎂';
+                document.body.appendChild(cake);
+                cakes.push(cake);
+            }
+
+            // 鼠标移动监听
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                history.unshift({ x: mouseX, y: mouseY });
+                history = history.slice(0, cakeCount);
+            });
+
+            // 动画循环
+            function animate() {
+                cakes.forEach((cake, index) => {
+                    const pos = history[Math.min(index, history.length - 1)];
+                    if (pos) {
+                        // 动态样式
+                        const scale = 1 - (index * 0.03);
+                        const opacity = 1 - (index / cakeCount);
+                        const rotate = index * 2;
+
+                        cake.style.left = pos.x + 'px';
+                        cake.style.top = pos.y + 'px';
+                        cake.style.transform = `translate(-50%, -50%) scale(${scale}) rotate(${rotate}deg)`;
+                        cake.style.opacity = opacity;
+                        cake.style.filter = `hue-rotate(${index * 10}deg)`; // 颜色变化
+                    }
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        });
+    </script>
+</body>
+
+</html>
