@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(45deg, #1a1a2e, #16213e);
+            min-height: 200vh;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* 星空效果 */
+        .stars {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 1.5s infinite;
+        }
+
+        /* 修正后的流星效果 */
+        .meteor {
+            position: fixed;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg,
+                    rgba(255, 255, 255, 0.9),
+                    rgba(255, 255, 255, 0.3),
+                    transparent);
+            animation: meteor 2s linear infinite;
+            transform: rotate(-45deg);
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        /* 提示信息 */
+        .tip {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            animation: tipFade 3s 1;
+            opacity: 0;
+            pointer-events: none;
+            font-size: 14px;
+            backdrop-filter: blur(5px);
+            z-index: 999;
+        }
+
+        /* 祝福文本容器 */
+        .message-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            height: 400px;
+            overflow: hidden;
+            perspective: 1000px;
+            z-index: 2;
+        }
+
+        /* 滚动文本 */
+        .scrolling-messages {
+            position: absolute;
+            width: 100%;
+            animation: scroll 40s linear infinite;
+            transition: all 0.3s;
+        }
+
+        .scrolling-messages:hover {
+            animation-play-state: paused;
+        }
+
+        .message {
+            color: #fff;
+            font-size: 1.8em;
+            text-align: center;
+            padding: 30px 0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            transform: translateY(100%);
+            animation: messageFade 120s linear infinite;
+            line-height: 1.5;
+        }
+
+        /* 修改后的礼物按钮 */
+        .gift-button {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 3em;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+            opacity: 0;
+            z-index: 999;
+        }
+
+        .gift-button.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* 礼物弹窗 */
+        .gift-dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+            text-align: center;
+            opacity: 0;
+            scale: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 1000;
+        }
+
+        .gift-dialog.show {
+            opacity: 1;
+            scale: 1;
+        }
+
+        .gift-dialog p {
+            font-size: 2em;
+            color: #ff6b6b;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* 表情特效 */
+        .emoji-effect {
+            position: fixed;
+            pointer-events: none;
+            animation: emojiFloat 2s ease-out;
+            z-index: 999;
+        }
+
+        /* 动画定义 */
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes meteor {
+            0% {
+                left: 100%;
+                top: -10%;
+            }
+
+            100% {
+                left: -20%;
+                top: 110%;
+            }
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-100%);
+            }
+        }
+
+        @keyframes messageFade {
+
+            0%,
+            5% {
+                opacity: 0;
+                transform: translateY(100%);
+            }
+
+            10%,
+            30% {
+                /* 延长显示时间 */
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            35%,
+            100% {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+        }
+
+        @keyframes tipFade {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+
+            20% {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+
+            80% {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+        }
+
+        @keyframes emojiFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(0.5);
+            }
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tip">鼠标放在文字上可以停止滚动哦～</div>
+    <div class="stars"></div>
+
+    <div class="message-container">
+        <div class="scrolling-messages">
+            <div class="message">
+                可爱🐷皇上，生日快乐呀，这是煮波给你过的第一个生日，你还记得嘛？之前我问你“如果侍卫太听话，会不会被皇上忘掉呀”，为了不让皇上忘掉我，我花了好几天的时间，为你写了这个生日祝福网页</div>
+            <div class="message">我们在圣诞节那天认识的，刚见到你的那天我就觉得，我们有许多共同的话题，可能因为你很特别吧，网上说，双鱼座有点慢热，但煮波是烦人的射手座，后来逐渐跟你混熟啦，每天咱都唠嗑😎
+            </div>
+            <div class="message">
+                首先，想祝你身体健康，前一段得知你要住院做手术，煮波真的好担心，你做手术那天，我一直在给你发消息，想着，等你麻醉醒过来，能看到好多好多消息，当然啦，皇上很勇敢，战胜了手术，战胜了术后康复你说过，“我们一定要爱护身体”，皇上一定要健健康康的哦🤗
+            </div>
+            <div class="message">其次，子嘉老师心地太善良啦，感觉老是被骗，其实煮波很希望，你在遇到困难的时候可以来找找我，射手座的能量场可是很高的，一定能帮某位双鱼座消除坏心情的！🥳</div>
+            <div class="message">🎂最后，祝王子嘉生日快乐！🎂</div>
+            <div class="message">🎉 Happy Birthday! 🎂</div>
+            <div class="message">✨ 愿你永远健康永远快乐 ✨</div>
+            <div class="message">🌼 每一天都充满惊喜与美好 🌈</div>
+            <div class="message">🌟 笨蛋！向下滚动鼠标吧，有彩蛋 💫</div>
+        </div>
+    </div>
+
+    <div class="gift-button">🎁</div>
+    <div class="gift-dialog">
+        <p>周末见哦！🎁</p>
+    </div>
+
+    <script>
+        // 创建星空
+        function createStars() {
+            const container = document.querySelector('.stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 1.5 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // 创建流星
+        function createMeteors() {
+            setInterval(() => {
+                const meteor = document.createElement('div');
+                meteor.className = 'meteor';
+                meteor.style.top = Math.random() * 30 + 10 + 'vh';
+                meteor.style.animationDuration = Math.random() * 1 + 1 + 's';
+                document.body.appendChild(meteor);
+                setTimeout(() => meteor.remove(), 2000);
+            }, 1500);
+        }
+
+        // 滚动结束检测
+        let scrollEndTimer;
+        window.addEventListener('scroll', () => {
+            const giftButton = document.querySelector('.gift-button');
+            clearTimeout(scrollEndTimer);
+
+            scrollEndTimer = setTimeout(() => {
+                if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
+                    giftButton.classList.add('active');
+                } else {
+                    giftButton.classList.remove('active');
+                }
+            }, 300);
+        });
+
+        // 点击礼物特效
+        document.querySelector('.gift-button').addEventListener('click', function () {
+            // 表情特效
+            const emojis = ['❤️', '🎂', '🎉', '🎁', '✨', '😊', '🎈', '🌸'];
+            for (let i = 0; i < 50; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji-effect';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.top = Math.random() * 100 + 'vh';
+                emoji.style.fontSize = Math.random() * 20 + 10 + 'px';
+                emoji.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(emoji);
+                setTimeout(() => emoji.remove(), 2000);
+            }
+
+            // 显示对话框
+            const dialog = document.querySelector('.gift-dialog');
+            dialog.classList.add('show');
+
+            // 背景爆炸特效
+            const colors = ['#ff3366', '#33ccff', '#ffd700', '#ff9933'];
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.width = '8px';
+                particle.style.height = '8px';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = '50%';
+                particle.style.setProperty('--tx', `${Math.random() * 200 - 100}px`);
+                particle.style.setProperty('--ty', `${Math.random() * 200 - 100}px`);
+                particle.style.animation = `explode 1s ease-out`;
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+
+            // 3秒后关闭
+            setTimeout(() => {
+                dialog.classList.remove('show');
+            }, 3000);
+        });
+
+        // 初始化
+        createStars();
+        createMeteors();
+
+        // 移除提示
+        setTimeout(() => {
+            document.querySelector('.tip').remove();
+        }, 3000);
+    </script>
+</body>
+
+</html>
